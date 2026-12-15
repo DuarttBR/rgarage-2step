@@ -3,7 +3,7 @@
 Two-step rev limiter and antilag for FiveM: exhaust flames, pops and bangs, launch
 control and popcorn mode, all saved per plate.
 
-**[▶ Buy on Tebex](TEBEX_LINK_HERE)** · **[📺 Video preview](VIDEO_LINK_HERE)**
+**[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7228856)** · **[📺 Video preview](https://www.youtube.com/watch?v=HThFqHMyA7k)**
 
 > This repository holds the **documentation only**. The resource itself is delivered
 > through Tebex.
