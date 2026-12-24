@@ -1,7 +1,8 @@
 # Ryu Garage — 2Step
 
 Two-step rev limiter and antilag for FiveM: exhaust flames, pops and bangs, launch
-control and popcorn mode, all saved per plate.
+control standing and rolling, popcorn mode, all saved per plate and tuned from a
+panel that opens in the car.
 
 **[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7228856)** · **[📺 Video preview](https://www.youtube.com/watch?v=HThFqHMyA7k)**
 
@@ -17,34 +18,62 @@ control and popcorn mode, all saved per plate.
 ## What it does
 
 Hold the clutch, bounce off the limiter, and the exhaust answers. The player tunes the
-intensity, the flame size and colour, the exhaust note and the launch control from a
-tablet panel, and it all sticks to the plate.
+intensity, the flame size, colour and brightness, the exhaust note, the launch control
+and the rolling launch from a panel, and it all sticks to the plate.
 
 ## Features
 
 ### The bang
 
-- **Three intensity levels**, each with its own cooldown, flame size, chance and speed
-  window
-- **Popcorn mode** — rapid-fire backfire bursts, with configurable chance and cooldown
-- **Launch control** with adjustable RPM limiter and intensity
+- **Four intensity levels**, each with its own cadence, flame size, chance and speed
+  window. The fourth, **Popcorn**, fires bursts of 6 to 14 pops with a random gap
+  between them, measured from a real capture, so it reads as an engine and not as a
+  machine gun
+- **Pop interval slider** per vehicle, from a calm 10 s down to half a second
+- **Popcorn bursts** on deceleration, with their own chance slider
 - **Silent mode** for flames with no sound, and **hide flames** for sound with no fire
 - Multiple **exhaust sound types**, with custom audio shipped in the resource
 
+### Launch control
+
+- **Standing launch**: handbrake and throttle, the engine holds at the RPM the player
+  picked and the push on release follows that RPM. Leaving at 50% and at 90% are not
+  the same launch
+- **Rolling launch** for roll races: foot brake and throttle together while already
+  moving, in third gear. The engine holds, the speed holds, and the boost fires on
+  release, strongest at the start and fading back to stock by the end of the window.
+  Two guards keep it from firing by accident: the gear window and a hold time
+- Launch control has its **own flame size** and its own cadence per level
+- A **ready badge** on screen that lights when the launch is armed, with a sound.
+  The player drags it wherever they like
+
 ### Looks
 
-- **30 flame colours**, picked from a swatch grid, plus flame size per vehicle
-- **Test before you save** — the panel shrinks aside, the car is locked in place, and you
-  rev to watch the flame. Swap colours mid-test and they change instantly. Nothing is
-  written until you hit Save, and nearby players see the colour you are testing
+- **30 flame colours** on a swatch grid, a **free RGB picker** with a brightness
+  slider, plus flame size per vehicle
+- **Test before you save**: the panel shrinks aside, the car is locked in place, and
+  you rev to watch the flame. Swap colours mid-test and they change instantly.
+  Nothing is written until you hit Save, and nearby players see the colour you are
+  testing
 - **Compatibility mode** in its own section, for exhausts that will not take the
   custom colours
-- **Two UI themes** (Classic and Modern) and a free accent colour picker, saved per player
-- Draggable panel
+
+### The panel
+
+- **3.0 design** with two densities the player flips in one click: **full** (1280x720,
+  with the instrument cluster) and **compact** (880x540, controls only). The choice is
+  remembered
+- **Shift light** strip that sweeps on first open and shows the selected level
+- Free **accent colour** and a **wallpaper picker** fed from `config.lua`, both saved
+  per player. The panel is draggable and Escape closes it
+- **Two looks, one panel**: `v3`, the Ryu Garage design, and `sport`, with an accent
+  stripe, slanted buttons and square corners. Same features in both, picked in `config.lua`
 
 ### Presets
 
-**Three hotbar slots per vehicle**, swapped in-game without opening the menu.
+**Three hotbar slots per vehicle**, swapped in-game from a floating bar without
+opening the menu. The bar also toggles the antilag and the launch control, and the
+player places it where they want.
 
 ## Screenshots
 
@@ -68,6 +97,8 @@ device, and Backspace ends it:
 - [`ox_lib`](https://github.com/overextended/ox_lib)
 - [`oxmysql`](https://github.com/overextended/oxmysql)
 - **MySQL 5.7+** or **MariaDB 10.2+**
+- **OneSync** enabled on the server
+- **GTA game build 1604 or newer** (`sv_enforceGameBuild`)
 
 The table is created automatically on first start, and missing columns are added on
 upgrade. `2step_sql.sql` is included for a manual import.
@@ -95,7 +126,11 @@ A dedicated guide for **ESX + Quasar Inventory** ships with the resource
   other plateless vehicle, so the resource declines to save instead of silently sharing
   one row between every car on the server
 - **Sound and flames synced** to everyone nearby through statebags
+- **Handling always restored**: the launch boost backs up the values it touches and
+  puts them back on release, on vehicle exit and on resource stop, never on another car
 - Threads idle high and only tighten while the effect is running
+- Plays along with the other Ryu Garage scripts: a rolling launch marks the vehicle
+  so a brake-boost filter can leave the push alone
 
 ## Integration
 
@@ -109,14 +144,16 @@ exports['rgarage_2step']:SyncBackfireEffect(netId, exhaust, color, isTwoStep, hi
 ## Languages
 
 **Ten languages** — English, Portuguese (BR), Spanish, French, German, Italian,
-Russian, Chinese, Japanese and Korean. 182 strings each, covering the panel, the
-antilag presets, notifications and every install step. Set `Config.Language` and edit
-`Locales.lua` freely: it ships unencrypted.
+Russian, Chinese, Japanese and Korean. 194 strings each, covering the panel, the
+antilag levels, the launch control, notifications and every install step. Set
+`Config.Language` and edit `Locales.lua` freely: it ships unencrypted.
 
 ## What is open
 
-`config.lua`, `Locales.lua`, the SQL file, every framework bridge and the whole UI ship
-unencrypted. Core logic is escrow protected.
+`config.lua`, `Locales.lua`, the SQL file, every framework bridge and the theme shell
+ship unencrypted. Core logic and the 3.0 panel build are
+escrow protected; what a buyer changes in the panel (accent, wallpapers, density,
+language) is exposed through `config.lua`.
 
 ## Support
 
