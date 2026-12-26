@@ -1,10 +1,10 @@
-# Ryu Garage — 2Step
+# Ryu Garage — 2Step V3
 
 Two-step rev limiter and antilag for FiveM: exhaust flames, pops and bangs, launch
 control standing and rolling, popcorn mode, all saved per plate and tuned from a
 panel that opens in the car.
 
-**[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7228856)** · **[📺 Video preview](https://www.youtube.com/watch?v=HThFqHMyA7k)**
+**[▶ Buy on Tebex](https://ryugarage.tebex.io/package/7228856)** · **[📺 Video](https://www.youtube.com/watch?v=ov5SLKaglmo)** · **[📺 Install video](https://www.youtube.com/watch?v=SiElOC6MwQ0)** · **[💬 Discord](https://discord.gg/WutjUKnpsa)** · **[🌐 Website](https://ryugarage.com)**
 
 > This repository holds the **documentation only**. The resource itself is delivered
 > through Tebex.
@@ -12,7 +12,13 @@ panel that opens in the car.
 ---
 
 <p align="center">
-  <img src="images/panel.png" alt="2Step panel" width="860">
+  <img src="images/cover.jpg" alt="2Step V3" width="900">
+</p>
+
+## Video
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=ov5SLKaglmo"><img src="images/video.jpg" alt="Watch the 2Step V3 video" width="900"></a>
 </p>
 
 ## What it does
@@ -32,7 +38,9 @@ and the rolling launch from a panel, and it all sticks to the plate.
 - **Pop interval slider** per vehicle, from a calm 10 s down to half a second
 - **Popcorn bursts** on deceleration, with their own chance slider
 - **Silent mode** for flames with no sound, and **hide flames** for sound with no fire
-- Multiple **exhaust sound types**, with custom audio shipped in the resource
+- **12 antilag sounds** shipped in the resource, heard in the panel before you save
+- **Gear pops**: on upshift, on downshift, on both or off
+- **Wastegate**: its own tab, with 8 sounds
 
 ### Launch control
 
@@ -51,6 +59,9 @@ and the rolling launch from a panel, and it all sticks to the plate.
 
 - **30 flame colours** on a swatch grid, a **free RGB picker** with a brightness
   slider, plus flame size per vehicle
+- **RGB mode**: a new colour on every bang, random, rainbow or your own list
+- **Flame editor**: move, turn, mirror and add flames in game, for cars with no exhaust
+  bones or with a modified exhaust. Each exhaust part keeps its own flames
 - **Test before you save**: the panel shrinks aside, the car is locked in place, and
   you rev to watch the flame. Swap colours mid-test and they change instantly.
   Nothing is written until you hit Save, and nearby players see the colour you are
@@ -69,27 +80,54 @@ and the rolling launch from a panel, and it all sticks to the plate.
 - **Two looks, one panel**: `v3`, the Ryu Garage design, and `sport`, with an accent
   stripe, slanted buttons and square corners. Same features in both, picked in `config.lua`
 
-### Presets
+### Ready kits
+**Six kits on one button**: Street, Popcorn, Launch, RGB Show, Ice and Sunset. One click puts
+the whole setup on the car, or saves it in a slot without touching the car. They live in
+`presets.lua`, open for you to edit, remove or add.
 
-**Three hotbar slots per vehicle**, swapped in-game from a floating bar without
-opening the menu. The bar also toggles the antilag and the launch control, and the
-player places it where they want.
+### Presets and codes
+- **Three slots per vehicle**, swapped in-game from a floating bar without opening the menu.
+  The bar also toggles the antilag and the launch control, and the player places it where
+  they want
+- **Share codes** (`RG2-...`): every preset has a code. Paste it on another car, or on another
+  server, see the summary and apply it
 
 ## Screenshots
 
+The panel:
+
 <p align="center">
-  <img src="images/colors.png" alt="Flame colour picker" width="860">
+  <img src="images/panel.jpg" alt="2Step panel" width="900">
 </p>
 
-Testing a colour without saving. The car is frozen, the prompts follow your input
-device, and Backspace ends it:
+Ready kits:
 
 <p align="center">
-  <img src="images/test-mode.png" alt="Flame test mode" width="860">
+  <img src="images/kits.jpg" alt="Ready kits" width="900">
+</p>
+
+Presets, with a code for each one:
+
+<p align="center">
+  <img src="images/presets.jpg" alt="Presets and share codes" width="900">
+</p>
+
+In game:
+
+<p align="center">
+  <img src="images/antilag.jpg" alt="Antilag flames in game" width="900">
 </p>
 
 <p align="center">
-  <img src="images/hotbar.png" alt="Hotbar presets" width="860">
+  <img src="images/flame-editor.jpg" alt="Flame editor in game" width="900">
+</p>
+
+## Install video
+
+Four steps, about a minute:
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=SiElOC6MwQ0"><img src="images/install-video.jpg" alt="How to install 2Step V3" width="900"></a>
 </p>
 
 ## Requirements
@@ -144,13 +182,13 @@ exports['rgarage_2step']:SyncBackfireEffect(netId, exhaust, color, isTwoStep, hi
 ## Languages
 
 **Ten languages** — English, Portuguese (BR), Spanish, French, German, Italian,
-Russian, Chinese, Japanese and Korean. 194 strings each, covering the panel, the
+Russian, Chinese, Japanese and Korean. They cover the panel, the
 antilag levels, the launch control, notifications and every install step. Set
 `Config.Language` and edit `Locales.lua` freely: it ships unencrypted.
 
 ## What is open
 
-`config.lua`, `Locales.lua`, the SQL file, every framework bridge and the theme shell
+`config.lua`, `presets.lua`, `Locales.lua`, the SQL file, every framework bridge and the theme shell
 ship unencrypted. Core logic and the 3.0 panel build are
 escrow protected; what a buyer changes in the panel (accent, wallpapers, density,
 language) is exposed through `config.lua`.

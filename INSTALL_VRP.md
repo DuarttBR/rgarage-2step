@@ -4,6 +4,8 @@ Also covers **Creative Network** and **Creative V5**, which use this same bridge
 
 ---
 
+**[📺 Install video](https://www.youtube.com/watch?v=SiElOC6MwQ0)**: the same steps in about a minute.
+
 ## 1. Dependencies
 
 Start these **before** `rgarage_2step` in `server.cfg`:
@@ -113,6 +115,13 @@ Config.Progress = { enabled = true, type = "event" }
 `"ryu"` fires `ryu_hud:notification`; `"event"` fires `TriggerEvent("Progress", duration)`, the usual vRP pattern.
 
 ## 8. Worth knowing before going live
+
+**Rolling launch works in third gear only.** `Config.RollingLaunch.minGear` and `maxGear` set
+the gears it may be armed in (both `3` by default). `maxGear = 0` removes the upper limit, but
+then players can repeat it in every gear to gain speed.
+
+**Ready kits are in `presets.lua`.** Edit, remove or add as many as you like. Set
+`Config.ReadyPresets.enabled = false` to hide the button.
 
 **Blank plates are refused.** A vehicle with no licence plate cannot be told apart from
 any other plateless vehicle, so the resource declines to save rather than sharing one
